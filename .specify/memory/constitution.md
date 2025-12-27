@@ -1,55 +1,49 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: N/A → 1.0.0
+- Modified principles: Added 5 principles for Todo application
+- Added sections: Core Principles, Additional Constraints, Development Workflow, Governance
+- Removed sections: None
+- Templates requiring updates: N/A
+- Follow-up TODOs: None
+-->
+# Todo Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. In-Memory Storage Only
+All todo data must be stored in memory only; no persistent storage mechanisms (databases, files, etc.) are allowed. This ensures simplicity and learning focus on core application logic rather than data persistence concerns.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Console-Based Interface
+The application must provide a console-based user interface; no GUI, web interface, or API endpoints are permitted. All user interactions must occur through command-line input and output.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Feature-Complete Todo Operations
+The application must implement exactly five core features: add a todo, view todos, update a todo, delete a todo, and mark todo as complete/incomplete. No additional features are allowed beyond these requirements.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Clean Separation of Concerns
+Business logic must be kept separate from user input/output handling; clear architectural boundaries between data models, business operations, and presentation layers are required.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Spec-Driven Development Compliance
+All development must follow the Spec-Kit Plus workflow: constitution → spec → plan → tasks → implement. No step should be skipped, and code should not be written before the implement phase.
 
-### [PRINCIPLE_6_NAME]
+## Additional Constraints
 
+- Python is the required programming language
+- Code must be clean, readable, and well-structured
+- No external dependencies beyond standard Python libraries
+- Memory-only storage means data will be lost when the application terminates
+- No authentication or user management required
 
-[PRINCIPLE__DESCRIPTION]
+## Development Workflow
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- All features must be specified before implementation
+- Implementation must follow the exact sequence: specs → plan → tasks → code
+- Code reviews should verify compliance with all constitutional principles
+- Testing should validate all five core features function correctly
+- No extra features should be added beyond the specified requirements
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution serves as the governing document for all development activities. All code, tests, and documentation must comply with these principles. Any deviation from these principles requires a formal amendment to this constitution with clear justification. All pull requests must be reviewed for constitutional compliance before merging.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-27 | **Last Amended**: 2025-12-27
